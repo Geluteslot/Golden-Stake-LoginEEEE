@@ -1,0 +1,96 @@
+SETELAH MEMENCET LOGIN
+AKAN ADA
+
+General Style:
+- Luxury casino theme
+- Semi gold and gold color palette with dark background
+- Glowing gold effects, elegant and flashy
+- Smooth animations and modern UI
+
+Halaman & Fitur:
+
+1. DASHBOARD UTAMA
+- Navbar atas:
+  - Logo: "GOLD CASINO"
+  - Menu:
+    - Beranda
+    - Profil
+    - Deposit
+    - Withdraw
+    - Riwayat
+    - Keluar
+
+- Konten utama:
+  - Teks: "Selamat Datang, [Nama Pengguna]"
+  - Saldo: "Saldo: Rp xxx.xxx"
+  - Tombol: "Perbarui Saldo"
+
+2. HALAMAN PROFIL
+- Tampilkan data pengguna:
+  - Nama Pengguna
+  - Kata Sandi (dengan toggle lihat/sembunyi)
+  - Bank yang Dipilih
+  - Nama Pemilik Rekening
+  - Nomor Rekening
+- Gunakan tampilan card elegan dengan aksen gold
+
+3. FITUR DEPOSIT
+Jadi user akan mengiirmkan ke nomer rekening ini
+Stake Rekening
+Dana : 08522226183
+- Form:
+  - Jumlah Deposit 
+Bisa ada tombol pilihan seperti 10k 30k 50k, 50k dengan promo tambahan 30%
+Kemudian bisa pilih nominal juga
+  - fitur tambahkan foto
+Jadi ketika user sudah deposit akan mengirimkan bukti transferan
+- Tombol: "Kirim Deposit"
+Ketika tombol dipencet akan muncul tulisan alert
+Deposit Sedang Diproses, tunggu 3 - 5 menit
+
+- Aksi:
+  - Tambah saldo
+  - Simpan ke riwayat
+  - Tampilkan notifikasi berhasil
+
+4. FITUR WITHDRAW
+- Form:
+Pilihan Bank yang didaftarkan waktu awal register
+
+Nama Pemilik Rekening yang didaftarkan waktu awal register
+
+Nomer Rekening yang didaftarkan waktu awal register
+
+  - Jumlah Penarikan
+- Tombol: "Kirim Penarikan"
+Ketika tombol dipencet akan menghasilkan alert 
+WITHDRAW SEDANG DIPROSES, HARAP TUNGGU 3 - 5 MENIT
+- Validasi:
+  - Tidak boleh melebihi saldo user
+- Aksi:
+  - Kurangi saldo
+  - Simpan ke riwayat
+  - Tampilkan notifikasi berhasil/gagal
+
+5. HALAMAN RIWAYAT
+- Tampilkan daftar transaksi:
+  - Jenis (Deposit / Withdraw)
+  - Jumlah
+  - Tanggal & Waktu
+- Data diambil dari aktivitas deposit & withdraw
+- Gunakan tabel atau card list
+
+Technical:
+- Gunakan HTML, CSS, dan JavaScript
+- Gunakan localStorage untuk menyimpan:
+  - Data pengguna
+  - Saldo
+  - Riwayat transaksi
+- Fully functional untuk demo (fake)
+- Responsif (mobile & desktop)
+
+Efek Tambahan:
+- Tombol dengan efek glow emas
+- Animasi hover halus
+- Transisi antar menu smooth
+- Efek kilau emas (shimmer/jackpot feel)
