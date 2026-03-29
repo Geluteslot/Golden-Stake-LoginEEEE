@@ -57,7 +57,38 @@
 .casino-alert-error   { background: rgba(18,4,4,.97); border-color: rgba(220,20,60,.45); color: #FF8080; }
 .casino-alert-info    { background: rgba(4,8,18,.97); border-color: rgba(30,144,255,.4); color: #87CEEB; }
 
-/* =========================================  LOGIN PAGE  ========================================= */
+/* =========================================  LOGIN PAGE – CENTERED  ========================================= */
+.casino-center {
+  position: relative; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+  width: 100%; max-width: 480px; padding: 40px 20px;
+  margin: 0 auto; min-height: 100vh; justify-content: center;
+}
+.casino-title-area { text-align: center; }
+.title-emblem { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.title-stars { color: #FFD700; font-size: 18px; animation: starPulse 1.5s ease-in-out infinite; }
+.casino-title { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.title-welcome { font-family: 'Cinzel', serif; font-size: clamp(11px,2.5vw,14px); font-weight: 600; letter-spacing: .4em; color: rgba(255,215,0,.7); text-transform: uppercase; }
+.title-brand { font-family: 'Cinzel Decorative', cursive; font-size: clamp(28px,6vw,40px); font-weight: 900; letter-spacing: .06em; background: linear-gradient(180deg, #FFFDE7 0%, #FFD700 25%, #FFA500 50%, #FF8C00 65%, #FFD700 80%, #FFFDE7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; filter: drop-shadow(0 0 20px rgba(255,215,0,.5)); line-height: 1.1; }
+.title-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; color: rgba(255,215,0,.6); font-size: 12px; }
+.divider-line { width: 40px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,215,0,.5), transparent); }
+.casino-footer-text { display: flex; align-items: center; gap: 10px; font-size: 10px; color: rgba(255,215,0,.3); letter-spacing: .1em; }
+
+/* Main card on login */
+.casino-card {
+  width: 100%; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, rgba(15,8,0,.94) 0%, rgba(25,12,0,.9) 40%, rgba(10,5,0,.96) 100%);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,215,0,.32); border-radius: 20px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 0 40px rgba(255,165,0,.12), 0 0 80px rgba(255,100,0,.06), 0 25px 60px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,215,0,.2), inset 0 -1px 0 rgba(255,100,0,.1);
+}
+.casino-card::before { content:''; position:absolute; inset:0; border-radius:20px; background:linear-gradient(135deg,rgba(255,215,0,.04) 0%,transparent 40%,rgba(255,140,0,.03) 100%); pointer-events:none; }
+.casino-card::after { content:''; position:absolute; top:-1px; left:15%; right:15%; height:1px; background:linear-gradient(90deg,transparent,rgba(255,215,0,.6),transparent); pointer-events:none; }
+
+.register-form { gap: 11px; }
+
+/* =========================================  LOGIN PAGE – SPLIT (unused, kept for reference)  ========================================= */
 .login-page {
   position: relative; z-index: 10; display: grid; grid-template-columns: 1fr 1fr;
   min-height: 100vh;
