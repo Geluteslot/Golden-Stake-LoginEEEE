@@ -138,6 +138,7 @@ export default function Home() {
 
   return (
     <div className="casino-root">
+      <div className="casino-bg-shimmer" />
       <ParticlesLayer count={page === "lobby" ? 20 : 40} />
       <div className="casino-bg-overlay" />
 
