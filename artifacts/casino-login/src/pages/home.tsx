@@ -193,6 +193,39 @@ export default function Home() {
 }
 
 /* ============================================================
+   SLOT MACHINE DECOR (original design element)
+   ============================================================ */
+function SlotMachineDecor({ side }: { side: "left" | "right" }) {
+  return (
+    <div className={`slot-decor slot-decor-${side}`}>
+      <div className="slot-machine-mini">
+        <div className="slot-top">🎰</div>
+        <div className="slot-reels">
+          <div className="slot-reel">🍒</div>
+          <div className="slot-reel">💎</div>
+          <div className="slot-reel">🍋</div>
+        </div>
+        <div className="slot-lever" />
+      </div>
+    </div>
+  );
+}
+
+function DiamondSvg() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#dg)" strokeWidth="1.5">
+      <defs>
+        <linearGradient id="dg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFD700" />
+          <stop offset="100%" stopColor="#FFA500" />
+        </linearGradient>
+      </defs>
+      <path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z" />
+    </svg>
+  );
+}
+
+/* ============================================================
    LOGIN / REGISTER  – original centered design
    ============================================================ */
 function LoginRegisterPage({ loginTab, setLoginTab, onLogin, showAlert }: {
@@ -202,6 +235,12 @@ function LoginRegisterPage({ loginTab, setLoginTab, onLogin, showAlert }: {
   const [loginData, setLoginData] = useState({ username: "", password: "" });
   const [reg, setReg] = useState({ username: "", password: "", confirmPassword: "", bank: "", accountNumber: "", accountName: "" });
   const [showPw, setShowPw] = useState(false);
+  const [shimmer, setShimmer] = useState(0);
+
+  useEffect(() => {
+    const iv = setInterval(() => setShimmer(s => (s + 1) % 100), 50);
+    return () => clearInterval(iv);
+  }, []);
 
   function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -226,67 +265,81 @@ function LoginRegisterPage({ loginTab, setLoginTab, onLogin, showAlert }: {
   }
 
   return (
-    <div className="casino-center">
-      {/* Title */}
-      <div className="casino-title-area">
-        <div className="title-emblem">
-          <span style={{ color: "#FFD700", fontSize: 26 }}>♦</span>
-          <span className="title-stars">✦</span>
+    <>
+      {/* Slot machines on both sides */}
+      <SlotMachineDecor side="left" />
+      <SlotMachineDecor side="right" />
+
+      {/* Woman silhouette bg */}
+      <div className="casino-woman-silhouette" />
+
+      <div className="casino-center">
+        {/* Title */}
+        <div className="casino-title-area">
+          <div className="title-emblem">
+            <DiamondSvg />
+            <span className="title-stars">✦</span>
+          </div>
+          <h1 className="casino-title">
+            <span className="title-welcome">WELCOME TO</span>
+            <span className="title-brand">STAKE SLOTS</span>
+          </h1>
+          <div className="title-divider">
+            <span>✦</span><span className="divider-line" /><span>♠</span><span className="divider-line" /><span>✦</span>
+          </div>
         </div>
-        <h1 className="casino-title">
-          <span className="title-welcome">WELCOME TO</span>
-          <span className="title-brand">STAKE SLOTS</span>
-        </h1>
-        <div className="title-divider">
-          <span>✦</span><span className="divider-line" /><span>♠</span><span className="divider-line" /><span>✦</span>
+
+        {/* Card */}
+        <div className="casino-card">
+          <div className="casino-card-shine" style={{ left: `${shimmer}%` }} />
+          <div className="tab-switcher">
+            <button className={`tab-btn ${loginTab === "login" ? "tab-active" : ""}`} onClick={() => setLoginTab("login")}><span>LOGIN</span></button>
+            <button className={`tab-btn ${loginTab === "register" ? "tab-active" : ""}`} onClick={() => setLoginTab("register")}><span>DAFTAR AKUN</span></button>
+          </div>
+
+          <div className="form-panel">
+            {loginTab === "login" ? (
+              <form onSubmit={handleLogin} className="casino-form">
+                <div className="input-group">
+                  <div className="input-icon"><Ico d={ICO.user} /></div>
+                  <input type="text" placeholder="Nama Pengguna" className="casino-input" value={loginData.username} onChange={e => setLoginData({ ...loginData, username: e.target.value })} required />
+                  <div className="input-glow" />
+                </div>
+                <div className="input-group">
+                  <div className="input-icon"><Ico d={ICO.lock} /></div>
+                  <input type={showPw ? "text" : "password"} placeholder="Kata Sandi" className="casino-input" value={loginData.password} onChange={e => setLoginData({ ...loginData, password: e.target.value })} required />
+                  <button type="button" className="pw-toggle" onClick={() => setShowPw(!showPw)}><Ico d={showPw ? ICO.eyeOff : ICO.eye} size={16} /></button>
+                  <div className="input-glow" />
+                </div>
+                <div className="forgot-row"><a href="#" className="forgot-link" onClick={e => e.preventDefault()}>Lupa Password?</a></div>
+                <button type="submit" className="casino-btn login-btn"><span className="btn-shine" /><span className="btn-text">LOGIN</span><span className="btn-sparkle">✦</span></button>
+                <div className="form-footer"><span>Belum punya akun?</span><button type="button" className="footer-link" onClick={() => setLoginTab("register")}>Daftar Sekarang</button></div>
+              </form>
+            ) : (
+              <form onSubmit={handleRegister} className="casino-form register-form">
+                <div className="input-group"><div className="input-icon"><Ico d={ICO.user} /></div><input type="text" placeholder="Nama Pengguna" className="casino-input" value={reg.username} onChange={e => setReg({ ...reg, username: e.target.value })} required /><div className="input-glow" /></div>
+                <div className="input-group"><div className="input-icon"><Ico d={ICO.lock} /></div><input type="password" placeholder="Kata Sandi" className="casino-input" value={reg.password} onChange={e => setReg({ ...reg, password: e.target.value })} required /><div className="input-glow" /></div>
+                <div className="input-group"><div className="input-icon"><Ico d={ICO.lock} /></div><input type="password" placeholder="Konfirmasi Kata Sandi" className="casino-input" value={reg.confirmPassword} onChange={e => setReg({ ...reg, confirmPassword: e.target.value })} required /><div className="input-glow" /></div>
+                <div className="input-group">
+                  <div className="input-icon"><Ico d={ICO.bank} /></div>
+                  <select className="casino-input casino-select" value={reg.bank} onChange={e => setReg({ ...reg, bank: e.target.value })} required>
+                    <option value="" disabled>Pilih Bank</option>
+                    {BANKS.map(b => <option key={b} value={b}>{b}</option>)}
+                  </select>
+                  <div className="input-glow" />
+                </div>
+                <div className="input-group"><div className="input-icon"><Ico d={ICO.card} /></div><input type="text" placeholder="Nomor Rekening" className="casino-input" value={reg.accountNumber} onChange={e => setReg({ ...reg, accountNumber: e.target.value })} required /><div className="input-glow" /></div>
+                <div className="input-group"><div className="input-icon"><Ico d={ICO.person} /></div><input type="text" placeholder="Nama Pemilik Rekening" className="casino-input" value={reg.accountName} onChange={e => setReg({ ...reg, accountName: e.target.value })} required /><div className="input-glow" /></div>
+                <button type="submit" className="casino-btn register-btn"><span className="btn-shine" /><span className="btn-text">DAFTAR</span><span className="btn-sparkle">✦</span></button>
+                <div className="form-footer"><span>Sudah punya akun?</span><button type="button" className="footer-link" onClick={() => setLoginTab("login")}>Login Sekarang</button></div>
+              </form>
+            )}
+          </div>
         </div>
+
+        <div className="casino-footer-text"><span>♠</span><span>Bermain Bertanggung Jawab • 18+</span><span>♦</span></div>
       </div>
-
-      {/* Card */}
-      <div className="casino-card">
-        <div className="casino-card-shine" />
-        <div className="tab-switcher">
-          <button className={`tab-btn ${loginTab === "login" ? "tab-active" : ""}`} onClick={() => setLoginTab("login")}>LOGIN</button>
-          <button className={`tab-btn ${loginTab === "register" ? "tab-active" : ""}`} onClick={() => setLoginTab("register")}>DAFTAR AKUN</button>
-        </div>
-
-        {loginTab === "login" ? (
-          <form onSubmit={handleLogin} className="casino-form">
-            <div className="input-group">
-              <div className="input-icon"><Ico d={ICO.user} /></div>
-              <input type="text" placeholder="Nama Pengguna" className="casino-input" value={loginData.username} onChange={e => setLoginData({ ...loginData, username: e.target.value })} required />
-            </div>
-            <div className="input-group">
-              <div className="input-icon"><Ico d={ICO.lock} /></div>
-              <input type={showPw ? "text" : "password"} placeholder="Kata Sandi" className="casino-input" value={loginData.password} onChange={e => setLoginData({ ...loginData, password: e.target.value })} required />
-              <button type="button" className="pw-toggle" onClick={() => setShowPw(!showPw)}><Ico d={showPw ? ICO.eyeOff : ICO.eye} size={16} /></button>
-            </div>
-            <div className="forgot-row"><a href="#" className="forgot-link" onClick={e => e.preventDefault()}>Lupa Password?</a></div>
-            <button type="submit" className="casino-btn login-btn"><span className="btn-shine" /><span className="btn-text">LOGIN</span><span className="btn-sparkle">✦</span></button>
-            <div className="form-footer"><span>Belum punya akun?</span><button type="button" className="footer-link" onClick={() => setLoginTab("register")}>Daftar Sekarang</button></div>
-          </form>
-        ) : (
-          <form onSubmit={handleRegister} className="casino-form register-form">
-            <div className="input-group"><div className="input-icon"><Ico d={ICO.user} /></div><input type="text" placeholder="Nama Pengguna" className="casino-input" value={reg.username} onChange={e => setReg({ ...reg, username: e.target.value })} required /></div>
-            <div className="input-group"><div className="input-icon"><Ico d={ICO.lock} /></div><input type="password" placeholder="Kata Sandi" className="casino-input" value={reg.password} onChange={e => setReg({ ...reg, password: e.target.value })} required /></div>
-            <div className="input-group"><div className="input-icon"><Ico d={ICO.lock} /></div><input type="password" placeholder="Konfirmasi Kata Sandi" className="casino-input" value={reg.confirmPassword} onChange={e => setReg({ ...reg, confirmPassword: e.target.value })} required /></div>
-            <div className="input-group">
-              <div className="input-icon"><Ico d={ICO.bank} /></div>
-              <select className="casino-input casino-select" value={reg.bank} onChange={e => setReg({ ...reg, bank: e.target.value })} required>
-                <option value="" disabled>Pilih Bank</option>
-                {BANKS.map(b => <option key={b} value={b}>{b}</option>)}
-              </select>
-            </div>
-            <div className="input-group"><div className="input-icon"><Ico d={ICO.card} /></div><input type="text" placeholder="Nomor Rekening" className="casino-input" value={reg.accountNumber} onChange={e => setReg({ ...reg, accountNumber: e.target.value })} required /></div>
-            <div className="input-group"><div className="input-icon"><Ico d={ICO.person} /></div><input type="text" placeholder="Nama Pemilik Rekening" className="casino-input" value={reg.accountName} onChange={e => setReg({ ...reg, accountName: e.target.value })} required /></div>
-            <button type="submit" className="casino-btn register-btn"><span className="btn-shine" /><span className="btn-text">DAFTAR</span><span className="btn-sparkle">✦</span></button>
-            <div className="form-footer"><span>Sudah punya akun?</span><button type="button" className="footer-link" onClick={() => setLoginTab("login")}>Login Sekarang</button></div>
-          </form>
-        )}
-      </div>
-
-      <div className="casino-footer-text"><span>♠</span><span>Bermain Bertanggung Jawab • 18+</span><span>♦</span></div>
-    </div>
+    </>
   );
 }
 
