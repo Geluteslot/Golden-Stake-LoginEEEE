@@ -5,24 +5,80 @@
 /* =========================================  ROOT  ========================================= */
 .casino-root {
   min-height: 100vh; width: 100%; position: relative; overflow-x: hidden;
-  background: #050200;
+  background: radial-gradient(ellipse at 20% 50%, #1a0a00 0%, #0a0500 40%, #000 100%);
   font-family: 'Cinzel', serif;
 }
+
+/* ---- Dealer woman background image ---- */
+.casino-root::before {
+  content: '';
+  position: fixed;
+  right: 0; top: 0; bottom: 0;
+  width: 52%;
+  background: url('/dealer-woman.png') center top / cover no-repeat;
+  z-index: 1;
+  mask-image: linear-gradient(to left, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 45%, transparent 100%);
+  opacity: .72;
+}
+
 .casino-bg-overlay {
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  position: fixed; inset: 0; pointer-events: none; z-index: 2;
   background:
-    radial-gradient(ellipse at 15% 50%, rgba(180,120,10,.10) 0%, transparent 50%),
-    radial-gradient(ellipse at 85% 20%, rgba(255,140,0,.06) 0%, transparent 45%);
+    /* vignette */
+    radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0,0,0,.75) 100%),
+    /* left warm gold wash */
+    radial-gradient(ellipse at 10% 55%, rgba(200,130,10,.18) 0%, transparent 52%),
+    /* top gold light */
+    radial-gradient(ellipse at 60% 0%, rgba(255,200,50,.12) 0%, transparent 50%),
+    /* bottom dark */
+    linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 40%);
+}
+
+/* Cinematic gold spotlight beam (right side, where the woman is) */
+.casino-root::after {
+  content: '';
+  position: fixed;
+  top: -20%; right: 5%;
+  width: 340px; height: 130%;
+  background: conic-gradient(from 260deg at 50% 0%, transparent 0deg, rgba(255,215,0,.07) 12deg, transparent 24deg);
+  transform-origin: top center;
+  z-index: 3;
+  pointer-events: none;
+  animation: spotlightSway 8s ease-in-out infinite;
+}
+@keyframes spotlightSway {
+  0%,100% { transform: rotate(-4deg); opacity:.7; }
+  50% { transform: rotate(4deg); opacity:1; }
+}
+
+/* Jackpot shimmer scan-line */
+.casino-bg-shimmer {
+  position: fixed; inset: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(255,215,0,.025) 48%,
+    rgba(255,215,0,.06) 50%,
+    rgba(255,215,0,.025) 52%,
+    transparent 100%
+  );
+  background-size: 300% 300%;
+  animation: shimmerScan 5s ease-in-out infinite;
+}
+@keyframes shimmerScan {
+  0% { background-position: 200% 200%; }
+  100% { background-position: -100% -100%; }
 }
 
 /* =========================================  PARTICLES  ========================================= */
-.particles-container { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+.particles-container { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
 .particle { position: absolute; border-radius: 50%; }
 .floating-coin { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFD700, #8B6914); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 6px rgba(255,215,0,.5); pointer-events: none; }
 .coin-inner { font-size: .5em; font-weight: 900; color: #5a3d00; line-height: 1; }
 
 /* =========================================  BG ART (login only)  ========================================= */
-.casino-bg-art { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.casino-bg-art { position: fixed; inset: 0; pointer-events: none; z-index: 7; overflow: hidden; }
 .casino-chips-scatter { position: absolute; inset: 0; }
 .chip { position: absolute; border-radius: 50%; border: 2px solid; animation: chipFloat 6s ease-in-out infinite; }
 .chip-1 { width: 45px; height: 45px; left: 5%; top: 20%; border-color: rgba(255,215,0,.3); animation-delay: 0s; }
@@ -46,7 +102,7 @@
 /* =========================================  ALERT  ========================================= */
 .casino-alert {
   position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-  z-index: 9999; display: flex; align-items: center; gap: 10px;
+  z-index: 10000; display: flex; align-items: center; gap: 10px;
   padding: 12px 22px; border-radius: 10px; font-size: 13px; font-weight: 600;
   min-width: 260px; max-width: 88vw; text-align: center;
   border: 1px solid; animation: alertSlide .3s ease;
@@ -59,7 +115,7 @@
 
 /* =========================================  LOGIN PAGE – CENTERED  ========================================= */
 .casino-center {
-  position: relative; z-index: 10;
+  position: relative; z-index: 20;
   display: flex; flex-direction: column; align-items: center; gap: 20px;
   width: 100%; max-width: 480px; padding: 40px 20px;
   margin: 0 auto; min-height: 100vh; justify-content: center;
@@ -90,7 +146,7 @@
 }
 
 /* Slot machine decor */
-.slot-decor { position: fixed; top: 50%; transform: translateY(-50%); z-index: 3; opacity: .75; }
+.slot-decor { position: fixed; top: 50%; transform: translateY(-50%); z-index: 8; opacity: .75; }
 .slot-decor-left { left: 20px; }
 .slot-decor-right { right: 20px; }
 .slot-machine-mini {
@@ -243,7 +299,7 @@
 @keyframes spin { to{transform:rotate(360deg);} }
 
 /* =========================================  APP LAYOUT  ========================================= */
-.app-layout { position: relative; z-index: 10; display: flex; flex-direction: column; min-height: 100vh; }
+.app-layout { position: relative; z-index: 20; display: flex; flex-direction: column; min-height: 100vh; }
 
 /* =========================================  NAVBAR  ========================================= */
 .app-navbar {
